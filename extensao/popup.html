@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>X-Nota</title>
+<style>
+  html {width:392px;height:580px;overflow:hidden;background:#9ad6ff}
+  html.aba {width:100%;height:100%}
+  body {margin:0;width:100%;height:100%;position:relative;isolation:isolate;overflow:hidden;background:var(--ceu);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  @media (prefers-color-scheme:dark) {html {background:#0e4069}}
+
+  /* Céu com dois círculos, o mascote espiando e a pasta de vidro subindo até a borda. */
+  .ceu {position:absolute;inset:0;z-index:-1;overflow:hidden}
+  .ceu::before,.ceu::after {content:"";position:absolute;border-radius:50%;background:rgb(255 255 255/.2)}
+  .ceu::before {width:420px;height:420px;right:-150px;top:-230px} .ceu::after {width:300px;height:300px;left:-150px;top:20px;background:rgb(255 255 255/.16)}
+  .palco {position:absolute;inset:0;margin:auto;max-width:560px;overflow:clip}
+  .palco>.mascote {position:absolute;right:74px;top:9px;width:112px;height:112px}
+  .xn #aba {position:absolute;right:12px;top:12px;width:36px;padding:0;background:var(--toque)}
+  .folha {position:absolute;inset:58px 0 0;background:var(--vidro);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15)}
+  .aba:not(.lado) .palco {top:6vh}
+  .contorno {position:absolute;inset:58px 0 0;width:100%;height:calc(100% - 58px);pointer-events:none;fill:none;stroke:var(--brilho);stroke-width:1.5}
+  h1 {position:absolute;left:24px;top:9px;margin:0;font-size:16px;letter-spacing:-.015em;font-weight:700} h1 small {font-weight:450;font-size:12.5px;margin-left:2px;color:var(--suave)}
+  main {position:absolute;inset:38px 0 0;overflow-y:auto;overflow-x:hidden;padding:24px 24px 104px;scrollbar-width:none;
+    -webkit-mask:linear-gradient(#0000,#000 18px calc(100% - 96px),#0000 calc(100% - 34px));mask:linear-gradient(#0000,#000 18px calc(100% - 96px),#0000 calc(100% - 34px))}
+  section {display:grid;gap:18px;text-align:center}
+  nav {position:absolute;left:0;right:0;margin:auto;bottom:14px;width:min(362px,calc(100% - 28px));display:grid;grid-template-columns:repeat(5,1fr);padding:4px;border-radius:99px;
+    background:var(--dock);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 var(--brilho),0 10px 28px rgb(4 55 105/.26)}
+  body {--dock:rgb(226 243 255/.8)} @media (prefers-color-scheme:dark) {body {--dock:rgb(28 66 98/.8)}}
+  .aba nav {bottom:28px}
+  nav i {position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/5);border-radius:99px;background:var(--polegar);box-shadow:0 2px 8px rgb(5 50 95/.16);transform:translateX(calc(var(--i,0)*100%));transition:transform .42s cubic-bezier(.32,.72,0,1)}
+  .xn nav button {position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:50px;padding:0;font-size:11px;color:var(--suave)} .xn nav button:hover {background:none;color:var(--tinta)}
+  .xn nav [aria-selected=true] {color:var(--azul)}
+
+  h2 {font-size:25px;line-height:1.14;letter-spacing:-.028em;font-weight:700;margin:0;text-wrap:balance}
+  .cena {display:grid;gap:18px}
+  .destaque {display:grid;justify-items:center;gap:5px;padding:2px 4px}
+  .destaque b {font-size:86px;line-height:.98;font-weight:650;letter-spacing:-.055em;font-variant-numeric:tabular-nums} .destaque b.longo {font-size:66px}
+  .destaque .unidade {font-size:14px;font-weight:600;color:var(--azul)} .destaque b.mal~.unidade {color:var(--ruim)}
+  .destaque strong {margin-top:9px;font-size:18px;line-height:1.28;letter-spacing:-.015em;font-weight:650;text-wrap:balance} .destaque p {color:var(--suave);max-width:40ch}
+  .lista {display:grid;text-align:left}
+  .xn .lista button {display:flex;justify-content:space-between;gap:16px;width:100%;min-height:50px;padding:11px 2px;border-radius:0;border-top:1px solid var(--linha);text-align:left;font-size:14.5px;font-weight:550;line-height:1.32;transition:padding .3s cubic-bezier(.32,.72,0,1)}
+  .xn .lista button:hover {background:none;padding-left:8px} .xn .lista button:active {transform:none;opacity:.6}
+  .lista button>:last-child:not(:first-child) {flex-shrink:0;font-variant-numeric:tabular-nums;font-weight:650;color:var(--suave)} .lista svg {color:var(--azul)}
+  .xn #provedor button {min-height:43px;padding-block:8px} #ia,#ajustar {gap:12px}
+  .xn .chave {justify-content:space-between;width:100%;min-height:54px;padding:8px 2px;border-radius:0;border-block:1px solid var(--linha);text-align:left} .xn .chave:hover {background:none} .xn .chave:active {transform:none}
+  .chave i {position:relative;flex-shrink:0;width:50px;height:30px;border-radius:99px;background:var(--poco);transition:background .3s} .chave i::after {content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgb(5 50 95/.3);transition:transform .38s cubic-bezier(.32,.72,0,1)}
+  .chave[aria-checked=true] i {background:var(--forte)} .chave[aria-checked=true] i::after {transform:translateX(20px)}
+  /* Um post por linha. Enquanto a IA lê, a luz percorre o texto. */
+  #placar .lista details {overflow:clip;border-top:1px solid var(--linha);text-align:left} #placar summary {display:grid;grid-template-columns:1fr auto;gap:14px;min-height:54px;padding:10px 2px;font-size:14.5px;font-weight:550;line-height:1.32;color:var(--tinta)}
+  #placar summary::after {display:none} #placar summary>span:first-child {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere} #placar summary>span:last-child {display:grid;color:var(--suave);font-variant-numeric:tabular-nums} #placar summary svg {width:20px;height:20px;color:var(--azul)}
+  #placar details>div {display:grid;gap:8px;padding:2px 2px 16px;color:var(--suave)}
+  #placar .conta {font-weight:600;color:var(--tinta)}
+  #placar .lendo summary>span:first-child {color:transparent;background:linear-gradient(90deg,var(--suave) 35%,var(--azul) 50%,var(--suave) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:luz 2.4s linear infinite} @keyframes luz {from {background-position:125% 0} to {background-position:-25% 0}}
+  @media (prefers-reduced-motion:reduce) {#placar .lendo summary>span:first-child {animation:none;color:var(--azul)}}
+  .xn #licoes .chave {border-block:0;border-top:1px solid var(--linha);font-weight:550;line-height:1.32;gap:14px} #licoes .chave span small {display:block;margin-top:3px;font-weight:450;font-size:12.5px;color:var(--suave)} #licoes .item {display:grid;grid-template-columns:1fr auto;align-items:center} .xn #licoes .item>button:last-child {width:34px;padding:0;color:var(--suave)}
+  .briga {display:grid;gap:9px;padding:15px;border-radius:20px;background:var(--placa);text-align:left} .briga strong {color:var(--ruim);text-align:center} .xn .briga button {justify-content:flex-start;text-align:left;border-radius:14px;min-height:46px;padding:9px 14px;background:var(--toque);line-height:1.3} .xn .briga button:last-child {justify-content:center;background:none;color:var(--azul);min-height:32px}
+  .voz {font-size:17px;line-height:1.5;letter-spacing:-.005em}
+  .provas {width:min(300px,100%);margin:auto}
+
+  ul {margin:0;padding:0;list-style:none}
+  a {color:var(--azul);font-weight:600;text-decoration:none} a:hover {text-decoration:underline;text-underline-offset:3px}
+  label {display:grid;gap:6px;font-size:13px;font-weight:600;text-align:left}
+  input,select,textarea {width:100%;min-height:46px;padding:11px 16px;border:0;border-radius:16px;font:15px/1.4 inherit;font-family:inherit;color:inherit;caret-color:#0b69c7;background:var(--placa)}
+  select option {background:Canvas;color:CanvasText} ::placeholder {color:var(--suave);opacity:1} textarea {min-height:88px;resize:vertical;text-align:left}
+  .linha {display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}
+  .xn section .linha button:not(.forte),.xn .quieto {color:var(--azul)} .quieto {justify-self:center}
+  .pilha {display:grid;gap:14px}
+  .passos {counter-reset:p;display:grid;gap:14px;text-align:left} .passos li {counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;font-size:15.5px;font-weight:600}
+  .passos li::before {content:counter(p);display:grid;place-items:center;height:34px;border-radius:50%;background:var(--placa);color:var(--azul);font-weight:700} .modo {margin-left:auto;font-size:12.5px;font-weight:500;color:var(--suave)}
+  details {text-align:center} summary {display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--suave);list-style:none;padding:4px 8px;border-radius:9px}
+  summary::-webkit-details-marker {display:none}
+  summary::after {content:"";width:6px;height:6px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s} [open]>summary::after {transform:translateY(1px) rotate(225deg)}
+  details p {padding:6px 0}
+  output {font-size:13px;color:var(--suave)} output:empty {display:none} output.erro {color:var(--ruim);font-weight:600}
+  table {width:100%;border-collapse:collapse;font-size:13.5px} table:empty {display:none}
+  td {text-align:left;padding:10px 0;border-top:1px solid var(--linha);vertical-align:top} td+td {text-align:right;font-variant-numeric:tabular-nums;padding-left:12px;white-space:nowrap}
+</style>
+<body class="xn">
+<div class="ceu"></div>
+<div class="palco">
+<button type="button" id="aba" aria-label="Deixar aberta ao lado do X" title="Deixar aberta ao lado do X"></button>
+<div class="folha">
+<h1>X-Nota <small id="versao"></small></h1>
+<main>
+<section id="ia" role="tabpanel" hidden>
+  <h2 id="ia-titulo"></h2>
+  <p class="suave" id="ia-estado"></p>
+  <button type="button" class="chave" id="adiantar" role="switch" hidden><span>Adiantar a análise enquanto escrevo</span><i></i></button>
+  <div class="linha" id="ligada" hidden><button type="button" id="trocar">Trocar ou editar</button><button type="button" id="desconectar">Desconectar</button></div>
+  <div class="pilha" id="ajustar">
+    <div class="lista" id="provedor" role="group" aria-label="Como usar"></div>
+    <p class="suave" id="sobre-chave"></p>
+    <div id="chats"></div>
+    <div class="pilha" id="com-chave">
+      <div class="pilha" id="ponte" hidden>
+        <label>Endereço do webhook<input id="webhook" type="password" autocomplete="new-password" spellcheck="false"></label>
+        <label>Endereço da caixa postal<input id="caixa" type="password" autocomplete="new-password" spellcheck="false"></label>
+        <label>Senha da caixa postal<input id="senha" type="password" autocomplete="new-password" spellcheck="false"></label>
+        <button type="button" class="quieto" id="instrucao">Copiar instrução para o bot</button>
+      </div>
+      <label><span id="nome-chave"></span><input id="chave" type="password" autocomplete="new-password" spellcheck="false"></label>
+      <a id="pegar" target="_blank" rel="noopener">Criar uma chave</a>
+      <label id="caixa-modelo" hidden>Modelo<select id="modelo"></select></label>
+      <div class="linha"><button type="button" class="forte" id="conectar">Conectar</button><button type="button" id="cancelar">Cancelar</button></div>
+    </div>
+  </div>
+  <details id="mudanca-pc"><summary>Levar para outro computador</summary>
+    <div class="pilha">
+      <p class="suave">Vai tudo: conexão, perfil, lições e placar, trancado com uma senha sua. Sem ela o arquivo não abre.</p>
+      <label>Senha do arquivo<input id="senha-arquivo" type="password" autocomplete="new-password" minlength="8" placeholder="8 letras ou mais"></label>
+      <div class="linha"><button type="button" id="exportar">Baixar arquivo</button><button type="button" id="importar">Trazer arquivo</button></div>
+      <button type="button" class="forte" id="autorizar" hidden>Autorizar o bot</button>
+      <input id="arquivo" type="file" accept=".xnota" hidden aria-label="Arquivo do X-Nota">
+    </div>
+  </details>
+  <output></output>
+</section>
+
+<section id="perfil" role="tabpanel" hidden>
+  <h2 id="perfil-titulo"></h2>
+  <div id="perfil-lido" class="pilha" hidden></div>
+  <label id="campo-arroba">Seu @ no X<input id="arroba" autocomplete="off" spellcheck="false" maxlength="16" placeholder="@seuperfil"></label>
+  <div class="linha"><button type="button" id="aprender"></button><button type="button" id="esquecer" hidden>Esquecer</button></div>
+  <div id="colar-perfil" hidden></div>
+  <output></output>
+</section>
+
+<section id="algoritmo" role="tabpanel" hidden>
+  <h2>O que pesa no X</h2>
+  <div id="peso" class="cena"></div>
+  <p class="suave">Código do X de <span id="data"></span>, conferido todo dia. <a id="revisao" target="_blank" rel="noopener">Ver no GitHub</a></p>
+  <div class="linha"><button type="button" class="forte" id="atualizar">Conferir agora</button><button type="button" id="desfazer" hidden>Desfazer interpretação</button></div>
+  <output></output>
+  <ul id="resumo" class="pilha"></ul>
+  <details id="caixa-historico"><summary>O que já mudou</summary><table id="historico"></table></details>
+</section>
+
+<section id="licoes" role="tabpanel" hidden>
+  <h2></h2>
+  <p class="suave"></p>
+  <div class="pilha" id="brigas"></div>
+  <div class="lista"></div>
+  <div class="linha"><button type="button" id="limpo"></button><button type="button" id="desfazer-licoes" hidden>Desfazer</button></div>
+  <div id="colar-licoes" hidden></div>
+  <output></output>
+</section>
+<section id="placar" role="tabpanel" hidden>
+  <div class="destaque"><b></b><strong aria-live="polite"></strong></div>
+  <div id="quem"></div>
+  <div class="provas" aria-hidden="true"></div>
+  <p class="suave"></p>
+  <div class="lista"></div>
+</section>
+<section id="mudanca" hidden>
+  <h2></h2><p></p>
+  <div class="linha"><button type="button" class="forte" id="interpretar"></button><button type="button" id="conserto">Copiar pedido de conserto</button></div>
+  <div id="colar-atualizacao" hidden></div>
+  <output></output>
+</section>
+</main>
+</div>
+<nav role="tablist" aria-label="Seções"><i></i>
+  <button type="button" role="tab" data-abre="perfil">Perfil</button><button type="button" role="tab" data-abre="licoes">Lições</button><button type="button" role="tab" data-abre="placar">Placar</button><button type="button" role="tab" data-abre="algoritmo">Algoritmo</button><button type="button" role="tab" data-abre="ia">Conexão</button>
+</nav>
+</div>
+<script src="motor.js"></script>
+<script src="painel.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
