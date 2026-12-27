@@ -8,8 +8,8 @@ import { provedores, chats, listarModelos, chamar } from './ia.mjs'
 const guarda = chrome.storage.local
 // A chave da IA fica fora do alcance dos scripts que rodam dentro do x.com.
 const protegido = guarda.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' })
-const embutida = fetch(chrome.runtime.getURL('referencia.json')).then(r => r.json())
-const guia = fetch(chrome.runtime.getURL('humanizer/SKILL.md')).then(r => r.text())
+const embutida = fetch(new URL('referencia.json', import.meta.url)).then(r => r.json())
+const guia = fetch(new URL('humanizer/SKILL.md', import.meta.url)).then(r => r.text())
 const DO_X = /^https:\/\/([\w-]+\.)*(x|twitter)\.com\//
 
 async function ler() {

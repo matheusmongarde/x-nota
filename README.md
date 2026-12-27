@@ -40,7 +40,7 @@ A X-Nota é de graça. O pedágio é [seguir o @mongarde no X](https://x.com/int
 1. Clique em **Code**, **Download ZIP**, e extraia.
 2. Abra o **`COMECE-AQUI.html`**. Ele mostra onde clicar, passo a passo.
 
-Prefere direto? Em `chrome://extensions`, ligue o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e escolha a pasta `extensao`.
+Prefere direto? Em `chrome://extensions`, ligue o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e escolha a pasta que você extraiu (`x-nota-main`) ou a `extensao`, que fica dentro dela. As duas funcionam.
 
 **Achou complicado?** Mande para a sua IA o link do [algoritmo do X](https://github.com/xai-org/x-algorithm) e peça para ela julgar o seu post. O pedido pronto está no fim do guia.
 

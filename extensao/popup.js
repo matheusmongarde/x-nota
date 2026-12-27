@@ -451,7 +451,7 @@ $('#exportar').onclick = evento => fazer(evento.target, '#ia', 'Trancando…', a
 })
 $('#importar').onclick = () => {
   // A janelinha fecha quando o Chrome pede um arquivo, então isto acontece numa aba.
-  if (!document.documentElement.classList.contains('aba')) return chrome.tabs.create({ url: chrome.runtime.getURL('popup.html#ia') })
+  if (!document.documentElement.classList.contains('aba')) return chrome.tabs.create({ url: new URL('popup.html#ia', location.href).href })
   if ($('#senha-arquivo').value.length < 8) return dizer('#ia', 'Escreva a senha do arquivo primeiro.', true)
   $('#arquivo').value = ''
   $('#arquivo').click()

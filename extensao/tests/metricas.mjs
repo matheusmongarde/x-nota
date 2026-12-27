@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { extrairRegras, extrairPesos, assinar, comparar, sincronizar } from '../sincronizar.mjs'
 import { corpo, lerFluxo } from '../ia.mjs'
 import '../motor.js'
@@ -147,3 +147,11 @@ const ideia = globalThis.pedidosX.validar('ideias', JSON.stringify({ xnota: 'ide
 assert.equal(ideia.ideias[0].tipo, 'bolha')
 assert.equal(ideia.procurar.termos, 'solo  dev  min faves 9')
 console.log('Peças, regras, queda, foto e ideias passaram.')
+
+// O manifesto de fora deixa carregar pela pasta x-nota-main. Tem que ser o de dentro, só com o caminho na frente.
+const fora = new URL('../../manifest.json', import.meta.url)
+if (existsSync(fora)) {
+  const dentro = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url)))
+  const igual = JSON.parse(readFileSync(fora, 'utf8').replaceAll('"extensao/', '"'))
+  assert.deepEqual(igual, dentro, 'os dois manifestos precisam mudar juntos')
+}
